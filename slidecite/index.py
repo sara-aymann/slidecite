@@ -24,6 +24,10 @@ class Index:
             metadatas=[{"kind": r["kind"], "file": r["file"], "loc": r["loc"],
                         "label": r["label"], "parts": json.dumps(r["parts"])}
                        for r in records])
+        # remove anything left over from files you deleted, so the index matches data/
+        stale = set(self.col.get(include=[])["ids"]) - set(self.records)
+        if stale:
+            self.col.delete(ids=list(stale))
         # keyword index (catches exact terms like "CYP3A4" or "Tomasulo")
         self.ids = [r["id"] for r in records]
         self.bm25 = BM25Okapi([tokenize(r["text"]) for r in records])

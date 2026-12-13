@@ -4,6 +4,7 @@ import os
 import re
 
 from openai import OpenAI            # works with Gemini, OpenAI, Ollama... (set in .env)
+from rapidfuzz import fuzz           # fuzzy text matching for the quote checker
 
 SYSTEM_PROMPT = """You are a study assistant. Answer ONLY from the SOURCES below.
 Sources tagged [L..] are lecture slides; sources tagged [A..] are assignment questions/answers.
@@ -55,3 +56,64 @@ def parse_json(text):
     match = re.search(r"\{.*\}", text, re.DOTALL)
     return json.loads(match.group(0)) if match else {"found": False, "answer": text,
                                                      "citations": [], "assignment_links": []}
+
+                                                     # ---------- DAY 4: CHECK EVERY CITATION ----------
+def quote_in(quote, text):
+    """True if the quote appears (almost word-for-word) inside the text."""
+    quote, text = " ".join(quote.lower().split()), " ".join(text.lower().split())
+    if not quote or len(quote) > len(text) + 5:     # a quote can't be longer than its source
+        return False
+    return fuzz.partial_ratio(quote, text) >= 90    # 90/100 tolerates tiny differences
+
+
+def verify(citation, record):
+    """Is the quote really in the part the model named? Returns (status, part)."""
+    quote = str(citation.get("quote", ""))
+    try:
+        n = int(citation.get("part"))
+    except (TypeError, ValueError):
+        n = None
+    part = next((p for p in record["parts"] if p["n"] == n), None)
+    if part and quote_in(quote, part["text"]):
+        return "verified", part
+    for p in record["parts"]:                      # right slide, wrong part number?
+        if quote_in(quote, p["text"]):
+            return "verified (part corrected)", p
+    whole = " ".join(p["text"] for p in record["parts"])
+    if quote_in(quote, whole):                     # quote runs across two parts
+        return "verified (spans parts)", part
+    return "NOT FOUND - possible hallucination", part
+
+
+def tag_of(item):
+    return str(item.get("source", "")).strip("[] ")   # "[L1]" -> "L1"
+
+
+def answer_question(index, question, llm=call_llm):
+    """The whole pipeline: search -> prompt -> LLM -> check citations -> tidy result."""
+    lectures = index.search(question, k=4, kind="lecture")
+    assignments = index.search(question, k=3, kind="assignment")
+    tagged, sources = build_sources(lectures, assignments)
+    out = parse_json(llm(SYSTEM_PROMPT, f"SOURCES:\n{sources}\n\nQUESTION: {question}"))
+
+    citations = []
+    for c in out.get("citations", []):
+        rec = tagged.get(tag_of(c))
+        if not rec:                                # the model invented a tag
+            continue
+        status, part = verify(c, rec)
+        citations.append({"file": rec["file"], "where": rec["label"],
+                          "kind": rec["kind"], "page": rec["page"],
+                          "part": part["n"] if part else c.get("part"),
+                          "quote": c.get("quote", ""), "status": status,
+                          "bbox": part["bbox"] if part else None})
+
+    links = []
+    for link in out.get("assignment_links", []):
+        rec = tagged.get(tag_of(link))
+        if rec and rec["kind"] == "assignment":
+            links.append({"file": rec["file"], "where": rec["label"],
+                          "how": link.get("how", "")})
+
+    return {"found": out.get("found", True), "answer": out.get("answer", ""),
+            "citations": citations, "assignment_links": links}
