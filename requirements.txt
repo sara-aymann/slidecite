@@ -1,0 +1,10 @@
+pymupdf
+python-pptx
+python-docx
+chromadb
+rank-bm25
+openai
+rapidfuzz
+streamlit
+python-dotenv
+pytest
