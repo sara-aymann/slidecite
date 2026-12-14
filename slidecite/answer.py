@@ -38,7 +38,8 @@ def build_sources(lectures, assignments):
 
 
 def call_llm(system, user):
-    client = OpenAI(base_url=os.getenv("LLM_BASE_URL"), api_key=os.getenv("LLM_API_KEY"), timeout=60)    extra = {}
+    client = OpenAI(base_url=os.getenv("LLM_BASE_URL"), api_key=os.getenv("LLM_API_KEY"), timeout=60)
+    extra = {}
     if os.getenv("LLM_TEMPERATURE"):        # leave unset for Gemini 3; e.g. 0 for Ollama
         extra["temperature"] = float(os.getenv("LLM_TEMPERATURE"))
     resp = client.chat.completions.create(
@@ -48,8 +49,7 @@ def call_llm(system, user):
                   {"role": "user", "content": user}],
         **extra)
     return resp.choices[0].message.content
-
-
+    
 def parse_json(text):
     """Models sometimes wrap JSON in ```json fences or add a sentence - grab the {...}."""
     match = re.search(r"\{.*\}", text, re.DOTALL)
