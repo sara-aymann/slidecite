@@ -1,0 +1,23 @@
+{"q": "What are the three kinds of hazards that can happen in a pipeline?", "file": "lecture.pdf", "slide": 61}
+{"q": "What is bypassing and how does it help with data hazards?", "file": "lecture.pdf", "slide": 70}
+{"q": "Why does a branch prediction need to be wrong twice before it changes?", "file": "lecture.pdf", "slide": 78}
+{"q": "How does a branch history table with one bit per branch work?", "file": "lecture.pdf", "slide": 76}
+{"q": "Why does a 1-bit predictor mispredict twice in nested loops?", "file": "lecture.pdf", "slide": 77}
+{"q": "What happens when instructions and data share a single memory in a pipeline?", "file": "lecture.pdf", "slide": 62}
+{"q": "When does a data hazard occur?", "file": "lecture.pdf", "slide": 63}
+{"q": "How much faster is the pipelined processor in the exercise with a 1 ns clock and 0.2 ns overhead?", "file": "lecture.pdf", "slide": 60}
+{"q": "What does CPI mean and how is the average CPI calculated?", "file": "lecture.pdf", "slide": 46}
+{"q": "Explain pipelining using the laundry example.", "file": "lecture.pdf", "slide": 49}
+{"q": "Where do control hazards come from?", "file": "lecture.pdf", "slide": 75}
+{"q": "Why do floating point operations take longer and how does the pipeline handle them?", "file": "lecture.pdf", "slide": 80}
+{"q": "What are the five steps the processor uses to execute an instruction?", "file": "lecture.pdf", "slide": 42}
+{"q": "How is a J-format instruction used?", "file": "lecture.pdf", "slide": 40}
+{"q": "Which functional units handle floating point add, multiply and divide?", "file": "lecture.pdf", "slide": 81}
+{"q": "Why is the ideal CPI of a pipeline equal to 1?", "file": "lecture.pdf", "slide": 58}
+{"q": "What extra inputs does the ALU need to support forwarding?", "file": "lecture.pdf", "slide": 72}
+{"q": "Can forwarding always remove stalls?", "file": "lecture.pdf", "slide": 73}
+{"q": "Why are separate instruction and data memories used in the 5-stage pipeline?", "file": "lecture.pdf", "slide": 51}
+{"q": "What is the speedup of a pipeline with no stalls?", "file": "lecture.pdf", "slide": 67}
+{"q": "What is the capital of France?", "file": null, "slide": null}
+{"q": "How do I cook rice?", "file": null, "slide": null}
+{"q": "What is the boiling point of water at sea level?", "file": null, "slide": null}

@@ -8,3 +8,4 @@ rapidfuzz
 streamlit
 python-dotenv
 pytest
+numpy
