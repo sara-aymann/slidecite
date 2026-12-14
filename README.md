@@ -21,7 +21,7 @@ Before an exam, finding one definition in an 80-slide PDF means a lot of scrolli
 Requires **Python 3.11–3.13**.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/slidecite.git
+git clone https://github.com/sara-aymann/slidecite.git
 cd slidecite
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate

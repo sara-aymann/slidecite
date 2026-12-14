@@ -38,8 +38,7 @@ def build_sources(lectures, assignments):
 
 
 def call_llm(system, user):
-    client = OpenAI(base_url=os.getenv("LLM_BASE_URL"), api_key=os.getenv("LLM_API_KEY"))
-    extra = {}
+    client = OpenAI(base_url=os.getenv("LLM_BASE_URL"), api_key=os.getenv("LLM_API_KEY"), timeout=60)    extra = {}
     if os.getenv("LLM_TEMPERATURE"):        # leave unset for Gemini 3; e.g. 0 for Ollama
         extra["temperature"] = float(os.getenv("LLM_TEMPERATURE"))
     resp = client.chat.completions.create(
