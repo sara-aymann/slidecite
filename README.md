@@ -69,15 +69,17 @@ Upload your slides and assignments in the sidebar and click **Build index**. To 
 
 ## Results
 
-Evaluated on one 86-slide computer architecture lecture plus one assignment, with **20 hand-written questions** (reworded, not copied from the slides) and **3 off-topic questions**.
+Evaluated on one 86-slide computer architecture lecture plus one assignment, with **20 hand-written questions** (reworded, not copied from the slides) and **3 off-topic questions**, using `gemini-3.5-flash-lite`.
 
 | Metric | Result |
 |---|---|
 | Right slide in the top 4 search results (hit rate @4) | **20/20 (100%)** |
 | Mean reciprocal rank (1.00 = right slide always first) | **0.87** |
-| Answers citing the right slide | **[x]/20** |
-| Citations passing the quote check | **[y]/[z] ([%])** |
-| Off-topic questions answered with "not found" | **[r]/3** |
+| Answers citing the right slide | **20/20 (100%)** |
+| Citations passing the quote check | **34/34 (100%)** |
+| Off-topic questions answered with "not found" | **3/3** |
+
+This is a small test set on one lecture, so treat it as a sanity check rather than a benchmark.
 
 Run the evaluation on your own material: write questions in `eval/questions.jsonl`, then run `python -m eval.run_eval` (search only) or `python -m eval.run_eval --llm` (full answers).
 
